@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plastic Hero Leaderboard</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #d4fc79, #96e6a1);
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 500px;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #2e7d32;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    background: #43a047;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2e7d32;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+}
+
+th {
+    background: #a5d6a7;
+}
+
+.rank1 { font-weight: bold; color: gold; }
+.rank2 { font-weight: bold; color: silver; }
+.rank3 { font-weight: bold; color: #cd7f32; }
+
+.level {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 10px;
+    background: #e8f5e9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌿 Plastic Hero Leaderboard 🌿</h1>
+
+    <input type="text" id="name" placeholder="ตั้งชื่อฮีโร่ของคุณ">
+    <input type="number" id="bags" placeholder="จำนวนถุง">
+    <button onclick="addHero()">เพิ่มคะแนน</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>อันดับ</th>
+                <th>ชื่อ</th>
+                <th>ถุง</th>
+                <th>เลเวล</th>
+            </tr>
+        </thead>
+        <tbody id="leaderboard"></tbody>
+    </table>
+</div>
+
+<script>
+let heroes = [];
+
+function getLevel(bags) {
+    if (bags >= 100) return "👑 Plastic Legend";
+    if (bags >= 50) return "🌍 Planet Guardian";
+    if (bags >= 20) return "♻ Eco Fighter";
+    return "🌱 Green Starter";
+}
+
+function addHero() {
+    const name = document.getElementById("name").value;
+    const bags = parseInt(document.getElementById("bags").value);
+
+    if (!name || !bags) return alert("กรอกข้อมูลให้ครบก่อนนะ 💚");
+
+    heroes.push({ name, bags });
+
+    heroes.sort((a, b) => b.bags - a.bags);
+
+    renderBoard();
+
+    document.getElementById("name").value = "";
+    document.getElementById("bags").value = "";
+}
+
+function renderBoard() {
+    const board = document.getElementById("leaderboard");
+    board.innerHTML = "";
+
+    heroes.forEach((hero, index) => {
+        let rankClass = "";
+        if (index === 0) rankClass = "rank1";
+        if (index === 1) rankClass = "rank2";
+        if (index === 2) rankClass = "rank3";
+
+        board.innerHTML += `
+            <tr class="${rankClass}">
+                <td>${index + 1}</td>
+                <td>${hero.name}</td>
+                <td>${hero.bags}</td>
+                <td><span class="level">${getLevel(hero.bags)}</span></td>
+            </tr>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
